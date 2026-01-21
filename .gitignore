@@ -1,0 +1,9 @@
+# NGS Files
+*.fastq
+*.fastq.gz
+*.sam
+*.bam
+
+# Logs & Temp
+*.log
+*.tmp

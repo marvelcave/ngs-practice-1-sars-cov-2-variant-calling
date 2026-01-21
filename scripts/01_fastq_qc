@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# use this script to do quality assesment of multiple FASTQ files with FastQC and summarize all results with MultiQC
+
+# set variable
+env1=ngs-core
+input_fastq=$1      	   # write an input path of FASTQ files in the first argument
+outputdir_fastqc=$2        # write an output directory for fastqc results in the second argument
+
+# quality assesment of multiple FASTQ files using FastQC
+for fastq in ${input_fastq}
+do
+	mamba run -n $env1 fastqc ${fastq} -o ${outputdir_fastqc}
+done
+
+# summarize all the result of FastQC using MultiQC
+mamba run -n ngs-core multiqc ${outputdir_fastqc} -o ${outputdir_fastqc}
